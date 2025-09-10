@@ -1,0 +1,81 @@
+data:
+  data: Beam01_MaxAbs
+  subset: Beam01_T5000
+  validset: Beam01_V500
+loss:
+  evaluations:
+  - - R2
+    - - 1
+      - 1
+      - 0
+      - 0
+      - 1
+      - 1
+      - 0
+      - 0
+  - - MAE
+    - - 1
+      - 1
+      - 0
+      - 0
+      - 1
+      - 1
+      - 0
+      - 0
+  losses:
+  - - LpLoss
+    - 1
+    - - 1
+      - 1
+      - 0
+      - 0
+      - 1
+      - 1
+      - 0
+      - 0
+model:
+  F_layers: 3
+  embed_dim: 128
+  freq_in_len: 1
+  itplen: 541
+  model: MFFNO_concat
+  modes: 16
+  width: 128
+paths:
+  config_path: ./configs\EXP1-MFFNO_concat-Beam01_T5000-DD-250905-201052.yaml
+  results_path: ./results\MFFNO_concat-Beam01_MaxAbs\EXP1-MFFNO_concat-Beam01_T5000-DD-250905-201052
+project:
+  case: EXP1-MFFNO_concat-Beam01_T5000-DD-250905-201052
+  project: MFFNO_concat-Beam01_MaxAbs
+  recorded_name: JSCE2025
+  tasktype: DD
+randomseed: 114514
+scheduler:
+  decay_rate: 0.9798
+  initial_ratio: 0
+  scheduler: ExpLRScheduler
+  warmup_epochs: 20
+status:
+  train_count: 7
+  train_history:
+  - end_time: '2025-09-05 20:28:58'
+    start_time: '2025-09-05 20:11:18'
+  - end_time: null
+    start_time: '2025-09-10 19:49:09'
+  - end_time: null
+    start_time: '2025-09-10 20:10:40'
+  - end_time: null
+    start_time: '2025-09-10 20:23:42'
+  - end_time: null
+    start_time: '2025-09-10 20:32:47'
+  - end_time: null
+    start_time: '2025-09-10 20:50:05'
+  - end_time: null
+    start_time: '2025-09-10 21:07:04'
+train:
+  batch_size: 16
+  epochs: 170
+  in_channels: 4
+  learning_rate: 0.001
+  out_channels: 1
+  weight_decay: 0.01

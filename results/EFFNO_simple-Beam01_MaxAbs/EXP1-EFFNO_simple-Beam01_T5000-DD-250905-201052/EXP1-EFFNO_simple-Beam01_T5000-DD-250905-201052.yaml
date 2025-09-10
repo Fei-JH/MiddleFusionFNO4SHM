@@ -1,0 +1,74 @@
+data:
+  data: Beam01_MaxAbs
+  subset: Beam01_T5000
+  validset: Beam01_V500
+loss:
+  evaluations:
+  - - R2
+    - - 1
+      - 1
+      - 0
+      - 0
+      - 1
+      - 1
+      - 0
+      - 0
+  - - MAE
+    - - 1
+      - 1
+      - 0
+      - 0
+      - 1
+      - 1
+      - 0
+      - 0
+  losses:
+  - - LpLoss
+    - 1
+    - - 1
+      - 1
+      - 0
+      - 0
+      - 1
+      - 1
+      - 0
+      - 0
+model:
+  F_layers: 3
+  embed_dim: 128
+  freq_in_len: 1
+  itplen: 541
+  model: EFFNO_simple
+  modes: 16
+  total_params: 1138820
+  width: 128
+paths:
+  config_path: ./configs\EXP1-EFFNO_simple-Beam01_T5000-DD-250905-201052.yaml
+  results_path: ./results\EFFNO_simple-Beam01_MaxAbs\EXP1-EFFNO_simple-Beam01_T5000-DD-250905-201052
+project:
+  case: EXP1-EFFNO_simple-Beam01_T5000-DD-250905-201052
+  project: EFFNO_simple-Beam01_MaxAbs
+  recorded_name: JSCE2025
+  tasktype: DD
+randomseed: 114514
+scheduler:
+  decay_rate: 0.9798
+  initial_ratio: 0
+  scheduler: ExpLRScheduler
+  warmup_epochs: 20
+system_info:
+  architecture: AMD64
+  cpu: AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD
+  gpu: NVIDIA GeForce RTX 3080 Laptop GPU
+  gpu_count: 1
+  platform: Windows
+  platform_release: '11'
+  platform_version: 10.0.26100
+  ram: 32 GB
+train:
+  batch_size: 16
+  epochs: 170
+  in_channels: 4
+  learning_rate: 0.001
+  out_channels: 1
+  weight_decay: 0.01
